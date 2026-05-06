@@ -1,0 +1,41 @@
+Hi everyone, 
+
+Here are some information on the content and the format of the next modelling workshop on coding biodiversity. 
+
+We identified a series of limitations of the Madingley model during the summer school. I won't list all of them, but here are a few that are very important and that we will try to solve at the workshop : 
+
+- Functional groups are interesting, but are very abstract and limit our ability to represent biodiversity. It would be great to have a species level resolution of the food web, each with specific distributions. At best, it would be great to simulate real species, determined by their ranges and traits. 
+- We may also consider adding complexity to the food web structure, which is currently organized by body size only. 
+- There were some irregularities with the vegetation model (e.g. quasi instantaneous group, with n density-dependence) and need to distinguish between herbaceous plants and trees
+- We also wanted to introduce migration 
+- We were also concerned by the limited (inexistent) representation of habitats
+
+Adapting Madingley may be very challenging. The code is very professional, well organized, but heavily relies on object-oriented programming and has been tweaked for its optimization. I do not believe we could start from it in a restricted time window. 
+
+An alternative is to build a new model from scratch, or at least the code. The most advanced food web model to me is the Allometric Trophic Network Model. The latest version is here : https://www.nature.com/articles/ncomms12718 and new allometric coefficients were published recently here : https://onlinelibrary.wiley.com/doi/full/10.1111/ele.70330. 
+
+The model is species-specific and the food web structure could easily be modified to account for extra complexity. It was also spatialized a couple of years ago : https://www.nature.com/articles/s41467-021-24877-0. We further ran it to model fish food web dynamics at the global scale : https://onlinelibrary.wiley.com/doi/epdf/10.1111/geb.70110
+
+It could be very challenging to write an entirely new model, even as a group, within a single week with traditional methods. That said, there are new tools available with chatbots that could accelerate by several orders our capacity to do it. Vincent and I are ready to try, it would be an experience in itself, beyond developing the new model. 
+
+So here is my proposition for the workshop : 
+
+Scientific objective : develop a new global ecosystem model (for North America first ?), building on previous general food web models that are already available. Meeting this objective will help us revise the original question of climate vs biodiversity changes and we should make sure that we could compare it to Madingley. 
+
+Technical objective : explore novel AI tools for large coding projects. A secondary objective will be to do it as a team, it will require a clear vision to coordinate the pieces and making sure the whole is making sense. 
+
+My proposition for the different steps to reach these objectives 
+
+1. Preparatory on-line meeting (end of April?) to set-up the objectives and discuss the ecology we want to have in the model 
+2. Proof of concept for using AI. Vincent and I will take a day to reprogram the Scheinder et al. model using coding assistant tools 
+3. Share the results of the case study with a second on-line meeting (mid-end of May ?). This will help getting everyone on the same level using those tools and making sure that we will be productive afterwards. 
+4. In person workshop (dates to be confirmed, the 25th of May won't work because of a conflict in my schedule. We are currently looking at June 8th as an alternative)
+
+I could see at least two significant outcomes to the workshop : 
+
+i) a traditional scientific paper presenting the model and basic analysis (ideally it would come with an easy to run code, like a R package)
+ii) an opinion type of paper where we discuss the entire creation process, the gains we had using these AI tools, and the challenge we faced. 
+
+I am now curious to see your reactions to this proposition. If you all agree, then we'll go ahead with the scheduling of the different activities and preparation of the logistics for the week-long workshop (which will be at U Sherbrooke by the way)
+
+Dominique
