@@ -1,0 +1,319 @@
+# Empirical food web data — Williams & Martinez 2000, Nature 404, 180-183
+# "Simple rules yield complex food webs"
+#
+# Values transcribed from Tables 1 and 2 of the published article.
+# Numbers in parentheses in Table 2 are niche-model means from Monte Carlo
+# simulations (1000 webs with same S and within 3% of empirical C).
+#
+# Flags in the original table:
+#   "*" — niche-model normalized error between 2 and 3 model s.d.
+#   "†" — niche-model normalized error > 3 model s.d.
+# These flags concern model fit, not data quality. Stored separately under
+# `niche_model_fit_flag` for reference.
+#
+# Little Rock Lake has too many food chains to compute Omniv, ChnLg, ChnSD,
+# or ChnNo in reasonable time (per the paper's footnote). Those metrics are
+# null for that web in both empirical and niche-model values.
+
+# --- Web summaries (Table 1) ---
+webs:
+  - name: Skipwith Pond
+    id: skipwith_pond
+    taxa: 35          # original taxa count
+    S: 25             # trophic species (after lumping)
+    L_per_S: 7.9      # links per species
+    C: 0.32           # directed connectance = L / S^2
+    habitat: freshwater
+
+  - name: Little Rock Lake
+    id: little_rock_lake
+    taxa: 181
+    S: 92
+    L_per_S: 10.8
+    C: 0.12
+    habitat: freshwater
+
+  - name: Bridge Brook Lake
+    id: bridge_brook_lake
+    taxa: 75
+    S: 25
+    L_per_S: 4.3
+    C: 0.17
+    habitat: freshwater
+
+  - name: Chesapeake Bay
+    id: chesapeake_bay
+    taxa: 33
+    S: 31
+    L_per_S: 2.2
+    C: 0.072
+    habitat: freshwater_marine
+
+  - name: Ythan Estuary
+    id: ythan_estuary
+    taxa: 92
+    S: 78
+    L_per_S: 4.8
+    C: 0.061
+    habitat: freshwater_marine
+
+  - name: Coachella Valley
+    id: coachella_valley
+    taxa: 30
+    S: 29
+    L_per_S: 9.0
+    C: 0.31
+    habitat: terrestrial
+
+  - name: St Martin Island
+    id: st_martin_island
+    taxa: 44
+    S: 42
+    L_per_S: 4.9
+    C: 0.12
+    habitat: terrestrial
+
+# --- The 12 properties (metric definitions) ---
+metrics:
+  T:      "Fraction of top species (no predators)"
+  I:      "Fraction of intermediate species (have both predators and prey)"
+  B:      "Fraction of basal species (no prey)"
+  GenSD:  "Standard deviation of normalized generality (in-degree / mean L/S)"
+  VulSD:  "Standard deviation of normalized vulnerability (out-degree / mean L/S)"
+  MxSim:  "Mean across species of the maximum trophic similarity"
+  ChnLg:  "Mean food-chain length (loops excluded)"
+  ChnSD:  "S.d. of food-chain length"
+  ChnNo:  "log10 of the number of food chains"
+  Loop:   "Fraction of species in loops"
+  Cannib: "Fraction of cannibal species"
+  Omniv:  "Fraction of omnivores (consume species at >=2 trophic levels)"
+
+# --- Empirical metric values (Table 2, non-parenthesized) ---
+empirical:
+  skipwith_pond:
+    T: 0.040
+    I: 0.92
+    B: 0.040
+    GenSD: 0.92
+    VulSD: 0.54
+    MxSim: 0.76
+    ChnLg: 6.22
+    ChnSD: 1.43
+    ChnNo: 3.71
+    Loop: 0.40
+    Cannib: 0.32
+    Omniv: 0.60
+
+  little_rock_lake:
+    T: 0.011
+    I: 0.86
+    B: 0.13
+    GenSD: 1.42
+    VulSD: 0.61
+    MxSim: 0.75
+    ChnLg: null   # too many chains
+    ChnSD: null
+    ChnNo: null
+    Loop: 0.33
+    Cannib: 0.14
+    Omniv: null
+
+  bridge_brook_lake:
+    T: 0.0
+    I: 0.68
+    B: 0.32
+    GenSD: 1.09
+    VulSD: 0.61
+    MxSim: 0.74
+    ChnLg: 4.04
+    ChnSD: 0.93
+    ChnNo: 2.85
+    Loop: 0.32
+    Cannib: 0.12
+    Omniv: 0.40
+
+  chesapeake_bay:
+    T: 0.32
+    I: 0.52
+    B: 0.16
+    GenSD: 0.78
+    VulSD: 1.12
+    MxSim: 0.50
+    ChnLg: 3.99
+    ChnSD: 1.20
+    ChnNo: 2.37
+    Loop: 0.0
+    Cannib: 0.032
+    Omniv: 0.52
+
+  ythan_estuary:
+    T: 0.37
+    I: 0.54
+    B: 0.090
+    GenSD: 1.14
+    VulSD: 1.41
+    MxSim: 0.52
+    ChnLg: 5.91
+    ChnSD: 1.46
+    ChnNo: 4.03
+    Loop: 0.0
+    Cannib: 0.038
+    Omniv: 0.54
+
+  coachella_valley:
+    T: 0.0
+    I: 0.90
+    B: 0.10
+    GenSD: 0.73
+    VulSD: 0.60
+    MxSim: 0.72
+    ChnLg: 6.69
+    ChnSD: 1.45
+    ChnNo: 4.31
+    Loop: 0.62
+    Cannib: 0.66
+    Omniv: 0.76
+
+  st_martin_island:
+    T: 0.17
+    I: 0.69
+    B: 0.14
+    GenSD: 1.02
+    VulSD: 0.78
+    MxSim: 0.54
+    ChnLg: 5.20
+    ChnSD: 1.30
+    ChnNo: 3.52
+    Loop: 0.0
+    Cannib: 0.0
+    Omniv: 0.60
+
+# --- Niche-model means from the original paper (Table 2, parenthesized) ---
+# These are the targets we should reproduce with our own implementation.
+niche_model_means:
+  skipwith_pond:
+    T: 0.030
+    I: 0.88
+    B: 0.095
+    GenSD: 0.81
+    VulSD: 0.51
+    MxSim: 0.75
+    ChnLg: 7.30
+    ChnSD: 1.56
+    ChnNo: 4.09
+    Loop: 0.69
+    Cannib: 0.46
+    Omniv: 0.75
+
+  little_rock_lake:
+    T: 0.043
+    I: 0.85
+    B: 0.11
+    GenSD: 1.08
+    VulSD: 0.58
+    MxSim: 0.69
+    ChnLg: null
+    ChnSD: null
+    ChnNo: null
+    Loop: 0.47
+    Cannib: 0.14
+    Omniv: null
+
+  bridge_brook_lake:
+    T: 0.081
+    I: 0.75
+    B: 0.17
+    GenSD: 1.02
+    VulSD: 0.61
+    MxSim: 0.62
+    ChnLg: 5.75
+    ChnSD: 1.48
+    ChnNo: 3.10
+    Loop: 0.27
+    Cannib: 0.21
+    Omniv: 0.60
+
+  chesapeake_bay:
+    T: 0.54
+    I: 0.59
+    B: 0.27
+    GenSD: 1.13
+    VulSD: 0.72
+    MxSim: 0.49
+    ChnLg: 4.23
+    ChnSD: 1.34
+    ChnNo: 2.31
+    Loop: 0.030
+    Cannib: 0.082
+    Omniv: 0.41
+
+  ythan_estuary:
+    T: 0.073
+    I: 0.74
+    B: 0.19
+    GenSD: 1.18
+    VulSD: 0.65
+    MxSim: 0.50
+    ChnLg: 7.37
+    ChnSD: 1.87
+    ChnNo: 4.36
+    Loop: 0.098
+    Cannib: 0.069
+    Omniv: 0.60
+
+  coachella_valley:
+    T: 0.029
+    I: 0.85
+    B: 0.089
+    GenSD: 0.82
+    VulSD: 0.51
+    MxSim: 0.76
+    ChnLg: 7.92
+    ChnSD: 1.63
+    ChnNo: 4.63
+    Loop: 0.73
+    Cannib: 0.55
+    Omniv: 0.75
+
+  st_martin_island:
+    T: 0.078
+    I: 0.75
+    B: 0.17
+    GenSD: 1.09
+    VulSD: 0.62
+    MxSim: 0.62
+    ChnLg: 6.73
+    ChnSD: 1.67
+    ChnNo: 3.86
+    Loop: 0.21
+    Cannib: 0.13
+    Omniv: 0.62
+
+# --- Niche-model fit flags from Table 2 ---
+# "double_sd": normalized error 2-3 model s.d.
+# "triple_sd": normalized error > 3 model s.d.
+niche_model_fit_flag:
+  skipwith_pond: {}
+  little_rock_lake:
+    GenSD: triple_sd
+    MxSim: double_sd
+  bridge_brook_lake:
+    B: double_sd
+    ChnSD: double_sd
+    Omniv: double_sd
+  chesapeake_bay:
+    T: double_sd
+    GenSD: double_sd
+    VulSD: double_sd
+    MxSim: double_sd
+  ythan_estuary:
+    I: triple_sd
+    B: double_sd
+    VulSD: double_sd
+    MxSim: double_sd
+  coachella_valley:
+    VulSD: triple_sd
+    Cannib: double_sd
+  st_martin_island:
+    MxSim: double_sd
+    Cannib: double_sd

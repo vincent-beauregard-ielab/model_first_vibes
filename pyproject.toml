@@ -1,0 +1,26 @@
+[project]
+name = "model-first-vibes"
+version = "0.1.0"
+description = "Niche model (Williams & Martinez 2000) reproduction — proof of concept for AI-assisted scientific coding"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0",
+    "pyyaml>=6.0",
+    "pandas>=2.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/niche_model"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
