@@ -9,7 +9,8 @@ build/
 .uv/
 .env
 .coverage
-results.csv
+# Transient root-level results (formal runs go under experiments/NNN_*/)
+/results.csv
 .mypy_cache/
 .idea/
 .vscode/
